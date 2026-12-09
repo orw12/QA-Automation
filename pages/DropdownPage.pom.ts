@@ -22,9 +22,6 @@ export class DropdownPage {
     this.option1 = this.dropdown.locator('option').nth(1);
     this.option2 = this.dropdown.locator('option').nth(2);
     this.options = this.dropdown.locator('option');
-   
-
-
   }
 
   async navigate() {
