@@ -1,6 +1,6 @@
 
 import { test, expect } from '../../pages/DropdownPage.fixture.ts';
-import { DropdownPage } from '../../pages/DropdownPage.pom.ts';
+
 
 // Example 1 - Select option by VALUE
 
@@ -132,9 +132,9 @@ await expect(dropdownPage.getOptionByIndex(2)).not.toBeChecked();
 // 1. הגדר טסט שמקבל dropdownPage מה-Fixture
 test('Example 8 - Verify Dropdown Options Count', async({ dropdownPage }) => {
 
-// 2. השתמש ב-dropdown כדי לאתר את כל האפשרויות (option)
-//    באמצעות הפקודה locator('option').
-const options = dropdownPage.dropdown.locator('option');
+// 2. השתמש במאתר הקיים במודל העמוד
+// כדי לקבל את כל האפשרויות ברשימה הנפתחת.
+const options = dropdownPage.options;
 
 // 3. ודא שקיימות בדיוק 3 אפשרויות באמצעות toHaveCount()
 await expect(options).toHaveCount(3);
@@ -1084,7 +1084,7 @@ if(index > 0){
 
 // 1. צור טסט חדש בשם:
 // Example 25 - Understanding Array Index
-test('Example 25 - Understanding Array Index', async ({ dropdownPage }) => {
+test('Example 25 - Understanding Array Index', async () => {
 
 // 2. צור מערך בשם:
 // options
@@ -1125,7 +1125,7 @@ expect(secondOption.value).toBe('2');
 
 // 1. צור טסט חדש בשם:
 // Example 26 - Understanding Current and Previous Index
-test('Example 26 - Understanding Current and Previous Index', async ({ dropdownPage }) => {
+test('Example 26 - Understanding Current and Previous Index', async () => {
 
 // 2. צור מערך בשם:
 // options
@@ -1180,7 +1180,7 @@ expect(previousOption.value).toBe('2');
 
 // 1. צור טסט חדש בשם:
 // Example 27 - Current and Previous With Loop
-test('Example 27 - Current and Previous With Loop', async ({ dropdownPage }) => {
+test('Example 27 - Current and Previous With Loop', async () => {
 
 // 2. צור מערך בשם:
 // options
@@ -1229,7 +1229,7 @@ expect(previousOption.value).toBe(options[index - 1].value);
 
 // 1. צור טסט חדש בשם:
 // Example 28 - Understanding Index and Value
-test('Example 28 - Understanding Index and Value', async ({ dropdownPage }) => {
+test('Example 28 - Understanding Index and Value', async () => {
 
 // 2. צור מערך בשם:
 // options
@@ -1293,7 +1293,7 @@ expect(previousOption.value).toBe('1');
 
 // 1. צור טסט חדש בשם:
 // Example 29 - Understanding Index With Loop
-test('Example 29 - Understanding Index With Loop', async ({ dropdownPage }) => {
+test('Example 29 - Understanding Index With Loop', async () => {
 
 // 2. צור מערך בשם:
 // options
@@ -1352,7 +1352,7 @@ expect(previousOption.value).toBe(options[index - 1].value);
 
 // 1. צור טסט חדש בשם:
 // Example 30 - Current and Previous Array Values
-test('Example 30 - Current and Previous Array Values', async ({ dropdownPage }) => {
+test('Example 30 - Current and Previous Array Values', async () => {
 
 // 2. צור מערך בשם:
 // options
@@ -1420,7 +1420,7 @@ expect(previousOption.value).toBe(options[index - 1].value);
 
 // 1. צור טסט חדש בשם:
 // Example 31 - Understanding Index Conditions
-test('Example 31 - Understanding Index Conditions', async ({ dropdownPage }) => {
+test('Example 31 - Understanding Index Conditions', async () => {
 
 // 2. צור מערך בשם:
 // options
@@ -1495,7 +1495,7 @@ if (index === 3){
 
 // 1. צור טסט חדש בשם:
 // Example 32 - Understanding Nested Conditions
-test('Example 32 - Understanding Nested Conditions', async ({ dropdownPage }) => {
+test('Example 32 - Understanding Nested Conditions', async () => {
 
 // 2. צור מערך בשם:
 // options
@@ -1571,7 +1571,7 @@ expect(option.value).toBe('1');
 
 // 1. צור טסט חדש בשם:
 // Example 33 - Current and Previous Selection Conditions
-test('Example 33 - Current and Previous Selection Conditions', async ({ dropdownPage }) => {
+test('Example 33 - Current and Previous Selection Conditions', async () => {
 
 
 // 2. צור מערך בשם:
@@ -1671,7 +1671,7 @@ if (index === 3) {
 
 // 1. צור טסט חדש בשם:
 // Example 34 - Independent vs Nested Conditions
-test('Example 34 - Independent vs Nested Conditions', async ({ dropdownPage }) => {
+test('Example 34 - Independent vs Nested Conditions', async () => {
 
 // 2. צור מערך בשם:
 // options
@@ -1773,7 +1773,7 @@ if (index === 4) {
 
 // 1. צור טסט חדש בשם:
 // Example 35 - Verify Current and Previous Values
-test('Example 35 - Verify Current and Previous Values', async ({ dropdownPage }) => {
+test('Example 35 - Verify Current and Previous Values', async () => {
 
 
 // 2. צור מערך בשם:
