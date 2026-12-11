@@ -40,4 +40,10 @@ export class DropdownPage {
   return this.dropdown.locator('option').nth(index);
 }
 
+getOptionByValue(value: string): Locator {
+  return this.dropdown.locator(`option[value="${value}"]`);
 }
+
+}
+
+
