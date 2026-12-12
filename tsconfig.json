@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": [
+    "playwright.config.ts",
+    "playwright.practice.config.ts",
+    "pages/**/*.ts",
+    "data/**/*.ts",
+    "tests/**/*.ts",
+    "practice/**/*.ts"
+  ]
+}

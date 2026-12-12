@@ -1,14 +1,11 @@
 
-import { Page, Locator } from '@playwright/test';
+import type { Page, Locator } from '@playwright/test';
 
 export class DropdownPage {
 
   readonly page: Page;
   readonly dropdown: Locator;
   readonly selectedOption: Locator;
-  readonly defaultOption: Locator;
-  readonly option1: Locator;
-  readonly option2: Locator;
   readonly options: Locator;
  
 
@@ -18,14 +15,11 @@ export class DropdownPage {
     this.page = page;
     this.dropdown = page.locator('#dropdown');
     this.selectedOption = this.dropdown.locator('option:checked');
-    this.defaultOption = this.dropdown.locator('option').nth(0);
-    this.option1 = this.dropdown.locator('option').nth(1);
-    this.option2 = this.dropdown.locator('option').nth(2);
     this.options = this.dropdown.locator('option');
   }
 
   async navigate() {
-    await this.page.goto('https://the-internet.herokuapp.com/dropdown');
+    await this.page.goto('/dropdown');
   }
 
   async selectOption1() {

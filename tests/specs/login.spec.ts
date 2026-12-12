@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('Successful Login', async ({ page }) => {
 
   // Open login page
-  await page.goto('https://the-internet.herokuapp.com/login');
+  await page.goto('/login');
 
   // Enter username
   await page.locator('#username').fill('tomsmith');

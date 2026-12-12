@@ -1,4 +1,5 @@
-import { test, expect } from '../pages/DropdownPage.fixture.ts';
+import assert from 'node:assert/strict';
+import { test, expect } from '@playwright/test';
 
 
 
@@ -26,9 +27,11 @@ const options = [
 
 // 3. צור משתנה שישמור את הפריט הראשון במערך.
 const firstOption = options[0];
+assert(firstOption !== undefined, 'Expected the first option at index 0');
 
 // 4. צור משתנה שישמור את הפריט השני במערך.
 const secondOption = options[1];
+assert(secondOption !== undefined, 'Expected the second option at index 1');
 
 // 5. ודא שהטקסט של הפריט הראשון הוא:
 // Option 1
@@ -71,11 +74,13 @@ const index = 2;
 // 4. צור משתנה שישמור את הפריט שנמצא
 // במיקום שהגדרת בשלב הקודם.
 const currentOption = options[index];
+assert(currentOption !== undefined, `Expected a current option at index ${index}`);
 
 
 // 5. צור משתנה נוסף שישמור את הפריט
 // שנמצא מיקום אחד לפני הפריט הנוכחי.
 const previousOption = options[index - 1];
+assert(previousOption !== undefined, `Expected a previous option at index ${index - 1}`);
 
 
 // 6. ודא שהטקסט של הפריט הנוכחי הוא:
@@ -117,23 +122,29 @@ const options = [
   {label: 'Option 2', value: '2'},
   {label: 'Option 1', value: '1'}
 ];
+const expectedLabels = ['Option 1', 'Option 2', 'Option 1'];
+const expectedValues = ['1', '2', '1'];
+
 
 // 3. צור לולאה שעוברת על כל הפריטים במערך
 // ושומרת גם את המיקום של כל פריט.
-for (const [index, option] of options.entries()){
+for (const [index] of options.entries()){
 
 // 4. בכל סיבוב, ודא שהטקסט של הפריט הנוכחי
-// תואם לטקסט של הפריט שנמצא במיקום הנוכחי במערך.
-expect(options[index].label).toBe(option.label);
+// תואם לטקסט הצפוי ב-expectedLabels באינדקס הנוכחי.
+assert(options[index] !== undefined, `Expected a current option at index ${index}`);
+expect(options[index].label).toBe(expectedLabels[index]);
 
 // 5. רק מהסיבוב השני והלאה,
 // שמור את הפריט שנמצא במיקום אחד לפני הנוכחי.
-if (index > 1){
-  const previousOption = options[index - 1];
+if (index > 0){
+  const previousIndex = index - 1;
+  assert(options[previousIndex] !== undefined, `Expected a previous option at index ${previousIndex}`);
+  const previousOption = options[previousIndex];
 
 // 6. ודא שהערך של הפריט הקודם
-// תואם לערך של הפריט במיקום הקודם במערך.
-expect(previousOption.value).toBe(options[index - 1].value);
+// תואם לערך הצפוי ב-expectedValues באינדקס הקודם.
+expect(previousOption.value).toBe(expectedValues[previousIndex]);
 
 
 }
@@ -177,6 +188,7 @@ const index = 1;
 // תן למשתנה את השם:
 // currentOption
 const currentOption = options[index];
+assert(currentOption !== undefined, `Expected a current option at index ${index}`);
 
 // 5. בדוק שהטקסט של הפריט הנוכחי הוא:
 // Option 2
@@ -193,6 +205,7 @@ expect(currentOption.value).toBe('2');
 // תן למשתנה את השם:
 // previousOption
 const previousOption = options[index - 1];
+assert(previousOption !== undefined, `Expected a previous option at index ${index - 1}`);
 
 
 // 8. בדוק שהטקסט של הפריט הקודם הוא:
@@ -230,20 +243,24 @@ const options = [
   {label: 'Option 2', value: '2'},
   {label: 'Option 1', value: '1'}
 ];
+const expectedLabels = ['Option 1', 'Option 2', 'Option 1'];
+const expectedValues = ['1', '2', '1'];
+
 
 // 3. צור לולאה שעוברת על כל הפריטים במערך.
 // בכל סיבוב שמור גם את מיקום הפריט.
-for (const [index, option] of options.entries()){
+for (const [index] of options.entries()){
 
 // 4. בכל סיבוב, שמור את האובייקט שנמצא
 // במיקום הנוכחי במערך.
 // תן למשתנה את השם:
 // currentOption
 const currentOption = options[index];
+assert(currentOption !== undefined, `Expected a current option at index ${index}`);
 
 // 5. ודא שהטקסט של הפריט הנוכחי
-// תואם לטקסט של הפריט שהלולאה מחזיקה.
-expect(currentOption.label).toBe(option.label);
+// תואם לטקסט הצפוי ב-expectedLabels באינדקס הנוכחי.
+expect(currentOption.label).toBe(expectedLabels[index]);
 
 // 6. רק מהסיבוב השני והלאה,
 // שמור את האובייקט שנמצא מיקום אחד
@@ -251,12 +268,14 @@ expect(currentOption.label).toBe(option.label);
 // תן למשתנה את השם:
 // previousOption
 if (index > 0) {
-const previousOption = options[index - 1];
+const previousIndex = index - 1;
+assert(options[previousIndex] !== undefined, `Expected a previous option at index ${previousIndex}`);
+const previousOption = options[previousIndex];
 
 // 7. ודא שהערך של הפריט הקודם
-// תואם לערך של האובייקט שנמצא
-// במיקום הקודם במערך.
-expect(previousOption.value).toBe(options[index - 1].value);
+// תואם לערך הצפוי מתוך מערך הציפיות הנפרד
+// expectedValues באינדקס הקודם.
+expect(previousOption.value).toBe(expectedValues[previousIndex]);
 
 }
 
@@ -291,43 +310,49 @@ const options = [
   {label: 'Option 1', value: '1'},
   {label: 'Option 2', value: '2'},
 ];
+const expectedLabels = ['Option 1', 'Option 2', 'Option 1', 'Option 2'];
+const expectedValues = ['1', '2', '1', '2'];
+
 
 // 3. צור לולאה שעוברת על כל הפריטים במערך.
 // בכל סיבוב שמור גם את המיקום של הפריט.
-for (const [index, option] of options.entries()){
+for (const [index] of options.entries()){
 
 // 4. בכל סיבוב, שמור את האובייקט שנמצא
 // במיקום הנוכחי במערך.
 // תן למשתנה את השם:
 // currentOption
 const currentOption = options[index];
+assert(currentOption !== undefined, `Expected a current option at index ${index}`);
 
 // 5. ודא שהטקסט של הפריט הנוכחי
-// תואם לטקסט של הפריט שהלולאה מחזיקה.
-expect(currentOption.label).toBe(option.label);
+// תואם לטקסט הצפוי ב-expectedLabels באינדקס הנוכחי.
+expect(currentOption.label).toBe(expectedLabels[index]);
 
 // 6. ודא שהערך של הפריט הנוכחי
-// תואם לערך של הפריט שהלולאה מחזיקה.
-expect(currentOption.value).toBe(option.value);
+// תואם לערך הצפוי ב-expectedValues באינדקס הנוכחי.
+expect(currentOption.value).toBe(expectedValues[index]);
 
 // 7. רק מהסיבוב השני והלאה,
 // שמור את האובייקט שנמצא
 // מיקום אחד לפני הפריט הנוכחי.
 // תן למשתנה את השם:
 // previousOption
-if (index > 1){
- const previousOption = options[index - 1];
+if (index > 0){
+ const previousIndex = index - 1;
+ assert(options[previousIndex] !== undefined, `Expected a previous option at index ${previousIndex}`);
+ const previousOption = options[previousIndex];
 
 // 8. ודא שהטקסט של הפריט הקודם
-// תואם לטקסט של הפריט
-// שנמצא במיקום הקודם במערך.
- expect(previousOption.label).toBe(options[index - 1].label);
+// תואם לטקסט הצפוי מתוך מערך הציפיות הנפרד
+// expectedLabels באינדקס הקודם.
+ expect(previousOption.label).toBe(expectedLabels[previousIndex]);
 
 
 // 9. ודא שהערך של הפריט הקודם
-// תואם לערך של הפריט
-// שנמצא במיקום הקודם במערך.
-expect(previousOption.value).toBe(options[index - 1].value);
+// תואם לערך הצפוי מתוך מערך הציפיות הנפרד
+// expectedValues באינדקס הקודם.
+expect(previousOption.value).toBe(expectedValues[previousIndex]);
   
 
 }
@@ -359,6 +384,8 @@ const options = [
   {label: 'Option 1', value: '1'},
   {label: 'Option 2', value: '2'}
 ];
+const expectedValues = ['1', '2', '1', '2'];
+
 
 
 // 3. צור לולאה שעוברת על כל הפריטים במערך.
@@ -380,12 +407,14 @@ if (index === 0) {
 // previousOption
 if (index > 0){
 
-const previousOption = options[index - 1];
+const previousIndex = index - 1;
+assert(options[previousIndex] !== undefined, `Expected a previous option at index ${previousIndex}`);
+const previousOption = options[previousIndex];
 
 // 6. בתוך אותו תנאי,
 // ודא שהערך של הפריט הקודם
-// תואם לערך שנמצא במיקום הקודם במערך.
-expect(previousOption.value).toBe(options[index - 1].value);
+// תואם לערך הצפוי ב-expectedValues באינדקס הקודם.
+expect(previousOption.value).toBe(expectedValues[previousIndex]);
 
 }
 
@@ -450,6 +479,7 @@ if (index > 0) {
 // תן למשתנה את השם:
 // previousOption
 const previousOption = options[index - 1];
+assert(previousOption !== undefined, `Expected a previous option at index ${index - 1}`);
 
 // 6. בתוך אותו תנאי,
 // רק בסיבוב השלישי,
@@ -523,6 +553,7 @@ for (const [index, option] of options.entries()) {
 // תן למשתנה את השם:
 // currentOption
 const currentOption = options[index];
+assert(currentOption !== undefined, `Expected a current option at index ${index}`);
 
 
 // 5. רק בסיבוב הראשון,
@@ -540,6 +571,7 @@ if (index === 0) {
 if (index > 0) {
 
 const previousOption = options[index - 1];
+assert(previousOption !== undefined, `Expected a previous option at index ${index - 1}`);
 
 // 7. בתוך התנאי של שלב 6,
 // רק בסיבוב השני,
@@ -621,6 +653,7 @@ for (const[index, option] of options.entries()) {
 // תן למשתנה את השם:
 // currentOption
 const currentOption = options[index];
+assert(currentOption !== undefined, `Expected a current option at index ${index}`);
 
 // 5. רק בסיבוב הראשון,
 // ודא שהטקסט של הפריט הנוכחי הוא:
@@ -640,6 +673,7 @@ if (index > 0) {
 // תן למשתנה את השם:
 // previousOption
 const previousOption = options[index - 1];
+assert(previousOption !== undefined, `Expected a previous option at index ${index - 1}`);
 
 // 8. בתוך התנאי של שלב 6,
 // רק בסיבוב השני,
@@ -715,26 +749,30 @@ const options = [
   {label: 'Option 2' , value: '2'},
   {label: 'Option 1' , value: '1'},
 ];
+const expectedLabels = ['Option 1', 'Option 2', 'Option 1', 'Option 2', 'Option 1'];
+const expectedValues = ['1', '2', '1', '2', '1'];
+
 
 
 // 3. צור לולאה שעוברת על כל הפריטים במערך.
 // בכל סיבוב שמור גם את מיקום הפריט.
-for (const [index, option] of options.entries()) {
+for (const [index] of options.entries()) {
 
 // 4. בכל סיבוב, שמור את הפריט הנוכחי.
 // תן למשתנה את השם:
 // currentOption
 const currentOption = options[index];
+assert(currentOption !== undefined, `Expected a current option at index ${index}`);
 
 
 // 5. בכל סיבוב, ודא שהטקסט של הפריט הנוכחי
-// תואם לטקסט של הפריט שהלולאה מחזיקה.
-expect(currentOption.label).toBe(option.label);
+// תואם לטקסט הצפוי ב-expectedLabels באינדקס הנוכחי.
+expect(currentOption.label).toBe(expectedLabels[index]);
 
 
 // 6. בכל סיבוב, ודא שהערך של הפריט הנוכחי
-// תואם לערך של הפריט שהלולאה מחזיקה.
-expect(currentOption.value).toBe(option.value);
+// תואם לערך הצפוי ב-expectedValues באינדקס הנוכחי.
+expect(currentOption.value).toBe(expectedValues[index]);
 
 
 // 7. רק מהסיבוב השני והלאה,
@@ -744,6 +782,7 @@ expect(currentOption.value).toBe(option.value);
 if (index > 0) {
 
 const previousOption = options[index - 1];
+assert(previousOption !== undefined, `Expected a previous option at index ${index - 1}`);
 
 // 8. בתוך התנאי של שלב 7,
 // ודא שהטקסט של הפריט הקודם

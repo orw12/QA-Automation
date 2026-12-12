@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('Checkboxes Test', async ({ page }) => {
 
   //Open Checkboxes page
-  await page.goto('https://the-internet.herokuapp.com/checkboxes');
+  await page.goto('/checkboxes');
 
   const firstCheckBox = page.locator('input[type="checkbox"]').nth(0);
   const secondCheckBox = page.locator('input[type="checkbox"]').nth(1);

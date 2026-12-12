@@ -1,5 +1,5 @@
 
-import { test, expect } from '../../pages/DropdownPage.fixture.ts';
+import { test, expect } from '../../pages/DropdownPage.fixture';
 
 
 // Example 1 - Select option by VALUE
@@ -99,7 +99,7 @@ await expect(dropdownPage.selectedOption).toHaveText('Option 2');
 // Example 7 - Verify Selected Option Changes
 
 // 1. הגדר טסט חדש שמקבל dropdownPage מה-Fixture
-test('Example 7 - Verify Selected Option Changes', async({ dropdownPage }) => {
+test('Example 7 - Switching to Option 1 Deselects Option 2', async ({ dropdownPage }) => {
 
 // 2. בחר את Option 2 באמצעות selectByLabel
 await dropdownPage.selectByLabel('Option 2');
@@ -126,38 +126,11 @@ await expect(dropdownPage.getOptionByValue('2')).toHaveJSProperty('selected', fa
 
 });
 
-// --------------------------------------------------------	
-// Example 8 - Verify Dropdown Options Count
-
-// 1. הגדר טסט שמקבל dropdownPage מה-Fixture
-test('Example 8 - Verify Dropdown Options Count', async({ dropdownPage }) => {
-
-// 2. השתמש במאתר הקיים במודל העמוד
-// כדי לקבל את כל האפשרויות ברשימה הנפתחת.
-const options = dropdownPage.options;
-
-// 3. ודא שקיימות בדיוק 3 אפשרויות באמצעות toHaveCount()
-await expect(options).toHaveCount(3);
-
-// 4. ודא שהאפשרות הראשונה היא Disabled
-//    באמצעות getOptionByIndex()
-await expect(dropdownPage.getOptionByIndex(0)).toBeDisabled();
-
-// 5. ודא שהאפשרות השנייה היא Enabled
-await expect(dropdownPage.getOptionByIndex(1)).toBeEnabled();
-
-// 6. ודא שהאפשרות השלישית היא Enabled
-await expect(dropdownPage.getOptionByIndex(2)).toBeEnabled();
-
-});
-
-
-	
 // --------------------------------------------------------
-// Example 9 - Verify Dropdown Options Using POM
+// Example 9 - Verify Dropdown Options and Default Placeholder
 
  // 1. הגדר טסט חדש בשם Example 9 שמקבל dropdownPage מה-Fixture
-test('Example 9 - Verify Dropdown Options Using POM', async({ dropdownPage }) => {
+test('Example 9 - Three Options Include a Disabled Placeholder and Two Enabled Choices', async ({ dropdownPage }) => {
 
 // 2. ודא שקיימות בדיוק 3 אפשרויות ב-Dropdown
 //    השתמש ב-options וב-toHaveCount
@@ -189,8 +162,7 @@ await expect(dropdownPage.getOptionByIndex(0)).toHaveText('Please select an opti
 test('Example 10 - Verify All Dropdown Options Text', async({ dropdownPage}) => {
 
   // 2. ודא שיש בדיוק 3 אפשרויות ב-Dropdown
- //    השתמש ב-options וב-toHaveCount
- await expect(dropdownPage.options).toHaveCount(3);
+ //    התאמה מלאה ב-toHaveText למערך של שלושה טקסטים מאמתת גם את הכמות.
 
  // 3. ודא שהטקסט של כל שלוש האפשרויות נכון
  //    השתמש ב-options וב-toHaveText
@@ -257,7 +229,7 @@ test('Example 10 - Verify All Dropdown Options Text', async({ dropdownPage}) => 
 
  // שלב 1: צור טסט חדש בשם Example 12.
  // קבל את dropdownPage מה-Fixture.
- test('Example 12 - Verify Dropdown Selection Using a Loop', async({ dropdownPage }) => {
+test('Example 12 - Selecting Option 1 and Option 2 Sets Values 1 and 2', async ({ dropdownPage }) => {
 
 // שלב 2: צור מערך בשם values.
 // המערך יכיל את הערכים '1' ו-'2'.
@@ -285,7 +257,7 @@ for (const value of values){
 // שם הטסט: Example 13.
 // קבלת אובייקט העמוד מתוך ה-Fixture.
 
-test('Example 13 - Verify Dropdown Using Array of Objects', async ({ dropdownPage }) => {
+test('Example 13 - Option Labels Map to Their Expected Values', async ({ dropdownPage }) => {
 
   // שלב 2:
   // יצירת מערך בשם:
@@ -334,10 +306,6 @@ test('Example 13 - Verify Dropdown Using Array of Objects', async ({ dropdownPag
   // option.value = '2'
 
   for (const option of optionsData) {
-
-    // הדפסת שם האפשרות והערך שלה.
-    console.log(option.label);
-    console.log(option.value);
 
     // שלב 4:
     // בחירת האפשרות מתוך הרשימה.
@@ -399,8 +367,6 @@ test('Example 13 - Verify Dropdown Using Array of Objects', async ({ dropdownPag
  // שלב 3: צור לולאת for...of.
  // עבור על כל אובייקט במערך optionsData.
 for(const option of optionsData){
-// console.log(option.label);
-// console.log(option.value);
 
  // שלב 4: בתוך הלולאה, בחר את האפשרות.
  // השתמש ב-selectByLabel().
@@ -432,7 +398,7 @@ await expect(dropdownPage.selectedOption).toHaveText(option.label);
 
 // שלב 1: צור טסט חדש בשם Example 15.
 // קבל את dropdownPage מה-Fixture.
-test('Example 15 - Data Driven Testing With Soft Assertions', async ({ dropdownPage}) => {
+test('Example 15 - Each Selection Matches Its Expected Label and Value', async ({ dropdownPage }) => {
 
 // שלב 2: צור מערך בשם optionsData.
 // המערך יכיל שני אובייקטים.
@@ -488,7 +454,7 @@ await expect.soft(dropdownPage.selectedOption).toHaveText(option.label);
  //
  // שם האובייקט:
  // dropdownPage
- test('Example 16 - Hard and Soft Assertions', async ({ dropdownPage }) => {
+test('Example 16 - Visible Three-Option Dropdown Reports the Selected Label and Value', async ({ dropdownPage }) => {
 
 
  // שלב 2: ודא שרשימת הבחירה מופיעה על המסך.
@@ -606,7 +572,7 @@ await expect.soft(dropdownPage.dropdown).toHaveValue(option.value);
 //
 // שם האובייקט:
 // dropdownPage
-test('Example 17 - Organizing Tests With test.step', async ({ dropdownPage }) => {
+test('Example 17 - Visible Three-Option Dropdown Switches from Option 1 to Option 2', async ({ dropdownPage }) => {
 
 // שלב 2: צור שלב בדיקה ראשון.
 // תן לשלב את השם:
@@ -700,7 +666,7 @@ await test.step('Select Option 2', async() => {
 
 // 1. צור טסט שמקבל את האובייקט מה-Fixture.
 // dropdownPage
-test('Example 18 - Dynamic Test Steps Using a Loop', async ({ dropdownPage }) => {
+test('Example 18 - Visible Dropdown Reports the Label and Value of Each Choice', async ({ dropdownPage }) => {
 
 // 2. ודא שרשימת הבחירה מוצגת.
 // dropdown
@@ -765,7 +731,7 @@ await expect(dropdownPage.selectedOption).toHaveText(option.label);
 
 // 1. צור טסט שמקבל את האובייקט מה-Fixture.
 // dropdownPage
-test('Example 19 - Stable Dropdown Test', async ({ dropdownPage }) => {
+test('Example 19 - Visible and Enabled Dropdown Reports Each Selected Label', async ({ dropdownPage }) => {
 
 // 2. ודא שהרשימה מוצגת ופעילה.
 // dropdownPage.dropdown
