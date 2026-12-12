@@ -3,13 +3,20 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "test:practice": "playwright test --config=playwright.practice.config.ts"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.62.1",
-    "@types/node": "^26.2.0"
+    "@types/node": "^24.19.5",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

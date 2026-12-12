@@ -1,7 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 
-declare const process: { env: { CI?: string } };
-
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -29,6 +27,7 @@ export default defineConfig({
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
+    baseURL: process.env.APP_BASE_URL ?? 'https://the-internet.herokuapp.com',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
@@ -39,7 +38,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+      use: { ...devices['Desktop Chrome'] },
     },
 
     /* Test against mobile viewports. */

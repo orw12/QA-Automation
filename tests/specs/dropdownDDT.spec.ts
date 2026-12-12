@@ -1,89 +1,6 @@
+import assert from 'node:assert/strict';
 import { test, expect } from '../../pages/DropdownPage.fixture';
 import { dropdownOptions, dropdownSelectionSequence } from '../../data/dropdown.data';
-
-
-// --------------------------------------------------------
-// Example 22 - Data-Driven Dropdown Validation
-// --------------------------------------------------------
-
-// 1. צור טסט חדש.
-test('Example 22 - Data-Driven Dropdown Validation', async ({ dropdownPage}) => {
-
-// 2. ודא שהרשימה מוצגת ושיש בה 3 אפשרויות.
-await test.step('Verify dropdown is visible and has 3 options', async () => {
-
-  await expect(dropdownPage.dropdown).toBeVisible();
-  await expect(dropdownPage.options).toHaveCount(3);
-
-});
-
-// 3. צור לולאה שעוברת על כל האפשרויות.
-for (const option of dropdownOptions){
-
-// 4. צור שלב בדיקה דינמי לכל אפשרות.
-// 5. בחר את האפשרות הנוכחית.
-// 6. ודא שהערך שנבחר תואם לערך הצפוי.
-// 7. ודא שהטקסט שנבחר תואם לטקסט הצפוי.
-await test.step(`Select and verify ${option.label}`, async () => {
-
-  await dropdownPage.selectByLabel(option.label);
-  await expect(dropdownPage.dropdown).toHaveValue(option.value);
-  await expect(dropdownPage.selectedOption).toHaveText(option.label);
-
-
-});
-
-// 8. ודא שאפשרות ברירת המחדל אינה נבחרת.
-await expect(dropdownPage.selectedOption).not.toHaveText('Please select an option');
-
-}
-
-});
-
-
-
-
-
-// --------------------------------------------------------
-// Example 23 - Verify Multiple Dropdown Changes
-// --------------------------------------------------------
-
-// 1. צור טסט חדש.
-test('Example 23 - Verify Multiple Dropdown Changes', async ({ dropdownPage}) => {
-
-// 2. ודא שהרשימה מוצגת ופעילה.
-await expect(dropdownPage.dropdown).toBeVisible();
-await expect(dropdownPage.dropdown).toBeEnabled();
-
-for (const [index, option] of dropdownSelectionSequence.entries()){
-
-// 3. צור שלב בדיקה נפרד לכל בחירה.
-await test.step(`Selection ${index + 1} - ${option.label}`, async () => {
-
-// 4. בחר את האפשרות הנוכחית.
-await dropdownPage.selectByLabel(option.label);
-
-// 5. ודא שהערך הנבחר תואם לאפשרות.
-await expect(dropdownPage.dropdown).toHaveValue(option.value);
-
-// 6. ודא שהטקסט הנבחר תואם לאפשרות.
-await expect(dropdownPage.selectedOption).toHaveText(option.label);
-
-// 7. ודא שהאפשרות הקודמת אינה נבחרת.
-if (index > 0) {
-  const previousOption = dropdownSelectionSequence[index - 1];
-
-  await expect(dropdownPage.getOptionByValue(previousOption.value)).toHaveJSProperty('selected', false);
-  
-}
-
-});
-
-}
-
-});
-
-
 
 
 // --------------------------------------------------------
@@ -116,6 +33,7 @@ await expect(dropdownPage.selectedOption).toHaveText(option.label);
 // שנבחרה בסיבוב הקודם.
 if(index > 0){
  const previousOption = dropdownSelectionSequence[index - 1];
+ assert(previousOption !== undefined, `Expected a previous dropdown option at index ${index - 1}`);
 
  // 8. ודא שהאפשרות הקודמת כבר אינה נבחרת.
  await expect(dropdownPage.getOptionByValue(previousOption.value)).toHaveJSProperty('selected', false);
@@ -145,7 +63,7 @@ for (const option of dropdownOptions) {
 
 // 2. צור טסט עצמאי עם שם דינמי עבור האפשרות הנוכחית.
 
-  test(`Example 36 - Parameterized Dropdown Selection - ${option.label}`, async ({ dropdownPage }) => {
+  test(`Example 36 - Selecting ${option.label} Sets Its Label and Value ${option.value}`, async ({ dropdownPage }) => {
 
 
 // 3. ודא שהרשימה הנפתחת מוצגת.
@@ -178,9 +96,8 @@ for (const option of dropdownOptions) {
     await expect(dropdownPage.selectedOption).toHaveText(option.label);
 
 
-// 9. ודא שאפשרות ברירת המחדל אינה נבחרת.
+// 9. שים לב שבדיקת הטקסט המדויקת בשלב 8 כבר שוללת את בחירת אפשרות ברירת המחדל.
 
-    await expect(dropdownPage.selectedOption).not.toHaveText('Please select an option');
 
 
 // 10. סגור את הטסט.
