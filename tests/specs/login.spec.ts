@@ -1,28 +1,11 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../pages/LoginPage.fixture';
+import { validCredentials, loginSuccessMessage } from '../../data/login.data';
 
-test('Successful Login', async ({ page }) => {
+test('LOGIN-001 - Valid credentials grant access to the secure area', async ({ loginPage }) => {
+  await loginPage.login(validCredentials.username, validCredentials.password);
 
-  // Open login page
-  await page.goto('/login');
+  await expect(loginPage.page).toHaveURL('/secure');
 
-  // Enter username
-  await page.locator('#username').fill('tomsmith');
-
-  // Enter password
-  await page.locator('#password').fill('SuperSecretPassword!');
-
-  // Click Login
-  await page.getByRole('button', { name: 'Login' }).click();
-
-  // Verify successful login
-  await expect(page).toHaveURL(/secure/);
-
-  // Verify success message
-  await expect(page.locator('#flash')).toContainText(
-    'You logged into a secure area!'
-  );
-
+  await expect(loginPage.flashMessage).toContainText(loginSuccessMessage);
 
 });
-
-

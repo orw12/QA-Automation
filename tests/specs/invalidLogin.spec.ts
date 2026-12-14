@@ -1,24 +1,16 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../pages/LoginPage.fixture';
+import { invalidLoginCases } from '../../data/login.data';
 
-test('Invalid Login', async ({ page }) => {
+for (const scenario of invalidLoginCases) {
 
-  // Open login page
-  await page.goto('/login');
+  test(`${scenario.id} - ${scenario.description}`, async ({ loginPage }) => {
 
-  // Enter invalid username
-  await page.locator('#username').fill('wronguser');
+    await loginPage.login(scenario.credentials.username, scenario.credentials.password);
 
-  // Enter invalid password
-  await page.locator('#password').fill('wrongpassword');
+    await expect(loginPage.page).toHaveURL('/login');
+    
+    await expect(loginPage.flashMessage).toContainText(scenario.expectedMessage);
 
-  // Click Login
-  await page.getByRole('button', { name: 'Login' }).click();
+  });
 
-  // Verify user remains on login page
-  await expect(page).toHaveURL(/\/login$/);
-
-  // Verify error message
-  await expect(page.locator('#flash')).toContainText(
-    'Your username is invalid!'
-  );
-});
+}

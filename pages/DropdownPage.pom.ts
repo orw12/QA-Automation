@@ -2,14 +2,11 @@
 import type { Page, Locator } from '@playwright/test';
 
 export class DropdownPage {
-
   readonly page: Page;
   readonly dropdown: Locator;
   readonly selectedOption: Locator;
   readonly options: Locator;
- 
 
-  
 
   constructor(page: Page) {
     this.page = page;
@@ -31,12 +28,12 @@ export class DropdownPage {
   }
 
   getOptionByIndex(index: number): Locator {
-  return this.dropdown.locator('option').nth(index);
-}
+    return this.dropdown.locator('option').nth(index);
+  }
 
-getOptionByValue(value: string): Locator {
-  return this.dropdown.locator(`option[value="${value}"]`);
-}
+  getOptionByValue(value: string): Locator {
+    return this.dropdown.locator(`option[value="${value}"]`);
+  }
 
 }
 
