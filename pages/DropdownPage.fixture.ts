@@ -2,11 +2,11 @@
 import { test as base, expect } from '@playwright/test';
 import { DropdownPage } from './DropdownPage.pom';
 
-type MyFixtures = {
+type DropdownPageFixtures = {
   dropdownPage: DropdownPage;
 };
 
-export const test = base.extend<MyFixtures>({
+export const test = base.extend<DropdownPageFixtures>({
   dropdownPage: async ({ page }, use) => {
 
     const dropdownPage = new DropdownPage(page);
