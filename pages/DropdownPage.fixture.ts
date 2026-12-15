@@ -7,6 +7,7 @@ type DropdownPageFixtures = {
 };
 
 export const test = base.extend<DropdownPageFixtures>({
+
   dropdownPage: async ({ page }, use) => {
 
     const dropdownPage = new DropdownPage(page);
