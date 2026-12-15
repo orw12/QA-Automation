@@ -8,7 +8,6 @@ for (const scenario of invalidLoginCases) {
     await loginPage.login(scenario.credentials.username, scenario.credentials.password);
 
     await expect(loginPage.page).toHaveURL('/login');
-    
     await expect(loginPage.flashMessage).toContainText(scenario.expectedMessage);
 
   });

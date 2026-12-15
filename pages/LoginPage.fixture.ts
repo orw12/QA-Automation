@@ -6,6 +6,7 @@ type LoginPageFixtures = {
 };
 
 export const test = base.extend<LoginPageFixtures>({
+
     loginPage: async ({ page }, use) => {
 
         const loginPage = new LoginPage(page);
