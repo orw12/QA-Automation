@@ -12,4 +12,9 @@ export const expectedPost: Post = {
     body: "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
 };
 
+export const expectedPostsCount = 100;
+export const expectedUserPostsCount = 10;
+export const filterUserId = 1;
+export const nonExistentPostId = 999;
+
 
