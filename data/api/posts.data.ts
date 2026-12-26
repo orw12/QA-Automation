@@ -16,5 +16,4 @@ export const expectedPostsCount = 100;
 export const expectedUserPostsCount = 10;
 export const filterUserId = 1;
 export const nonExistentPostId = 999;
-
-
+export const nonExistentUserId = 999;

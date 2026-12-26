@@ -1,20 +1,27 @@
 import { test, expect } from '../../fixtures/api/posts.fixture';
-import { expectedPost, expectedPostsCount } from '../../data/api/posts.data';
+import {
+    expectedPost,
+    expectedPostsCount,
+    filterUserId,
+    expectedUserPostsCount,
+    nonExistentPostId,
+    nonExistentUserId
+} from '../../data/api/posts.data';
 
 test('API-001 - Verify Successful Post Retrieval Status Code', async ({ request }) => {
 
-    const response = await request.get('/posts/1');
+    const response = await request.get(`/posts/${expectedPost.id}`);
 
     expect(response.status()).toBe(200);
 });
 
 test('API-002 - Verify Post Response Data', async ({ request }) => {
 
-    const response = await request.get('/posts/1');
+    const response = await request.get(`/posts/${expectedPost.id}`);
 
     expect(response.status()).toBe(200);
 
-    const actualPost = await response.json();
+    const actualPost: unknown = await response.json();
 
     expect(actualPost).toEqual(expectedPost);
 });
@@ -57,9 +64,9 @@ test('API-006 - Verify Data Types in All Posts', async ({ actualPosts }) => {
                 id: expect.any(Number),
                 title: expect.any(String),
                 body: expect.any(String),
-            }));
+            })
+        );
     }
-
 });
 
 test('API-007 - Verify Unique Post IDs', async ({ actualPosts }) => {
@@ -76,7 +83,7 @@ test('API-007 - Verify Unique Post IDs', async ({ actualPosts }) => {
             !('id' in post) ||
             typeof post.id !== 'number'
         ) {
-            throw new Error('Invalid post: missing or non-numeric ID');
+            throw new Error('Invalid post: missing or non-numeric id');
         }
 
         postIds.push(post.id);
@@ -85,5 +92,65 @@ test('API-007 - Verify Unique Post IDs', async ({ actualPosts }) => {
     const uniquePostIds = new Set(postIds);
 
     expect(uniquePostIds.size).toBe(postIds.length);
+
+});
+
+test('API-008 - Verify Successful Filtered Posts Retrieval', async ({ request }) => {
+
+    const response = await request.get('/posts', {
+        params: {
+            userId: filterUserId
+        }
+    });
+
+    expect(response.status()).toBe(200);
+});
+
+test('API-009 - Verify All Filtered Posts Belong to Requested User', async ({ filteredPosts }) => {
+
+    expect(filteredPosts.length).toBeGreaterThan(0);
+
+    for (const post of filteredPosts) {
+
+        if (
+            typeof post !== 'object' ||
+            post === null ||
+            !('userId' in post) ||
+            typeof post.userId !== 'number'
+        ) {
+            throw new Error('Invalid post: missing or non-numeric userId');
+        }
+
+        expect(post.userId).toBe(filterUserId);
+    }
+});
+
+test('API-010 - Verify Filtered Posts Count', async ({ filteredPosts }) => {
+
+    expect(filteredPosts.length).toBe(expectedUserPostsCount);
+
+});
+
+test('API-011 - Verify Non-Existent Post Returns 404', async ({ request }) => {
+
+    const response = await request.get(`/posts/${nonExistentPostId}`);
+
+    expect(response.status()).toBe(404);
+
+});
+
+test('API-012 - Verify Non-Existent User Returns Empty Posts Array', async ({ request }) => {
+
+    const response = await request.get('/posts', {
+        params: {
+            userId: nonExistentUserId
+        }
+    });
+
+    expect(response.status()).toBe(200);
+
+    const actualPosts: unknown = await response.json();
+
+    expect(actualPosts).toEqual([]);
 
 });
