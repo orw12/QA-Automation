@@ -1,9 +1,11 @@
 import { test as base, expect, type APIResponse } from '@playwright/test';
-import { filterUserId } from '../../data/api/posts.data';
+import { filterUserId, newPost } from '../../data/api/posts.data';
 
 type PostsFixtures = {
     actualPosts: readonly unknown[];
     filteredPosts: readonly unknown[];
+    createPostResponse: APIResponse;
+    createdPost: object;
 };
 
 async function getPostsFromResponse(response: APIResponse): Promise<readonly unknown[]> {
@@ -46,6 +48,33 @@ export const test = base.extend<PostsFixtures>({
         await use(filteredPosts);
 
     },
+
+    createPostResponse: async ({ request }, use) => {
+
+        const response = await request.post('/posts', {
+            data: newPost
+        });
+
+        await use(response);
+
+    },
+
+    createdPost: async ({ createPostResponse }, use) => {
+
+        const actualPost: unknown = await createPostResponse.json();
+
+        if (
+            typeof actualPost !== 'object' ||
+            actualPost === null ||
+            Array.isArray(actualPost)
+        ) {
+            throw new Error('Expected the created post to be an object');
+        }
+
+        await use(actualPost);
+
+    },
+
 });
 
 export { expect };

@@ -5,7 +5,8 @@ import {
     filterUserId,
     expectedUserPostsCount,
     nonExistentPostId,
-    nonExistentUserId
+    nonExistentUserId,
+    newPost
 } from '../../data/api/posts.data';
 
 test('API-001 - Verify Successful Post Retrieval Status Code', async ({ request }) => {
@@ -24,6 +25,7 @@ test('API-002 - Verify Post Response Data', async ({ request }) => {
     const actualPost: unknown = await response.json();
 
     expect(actualPost).toEqual(expectedPost);
+
 });
 
 test('API-003 - Verify Posts Response Is Not Empty', async ({ actualPosts }) => {
@@ -152,5 +154,31 @@ test('API-012 - Verify Non-Existent User Returns Empty Posts Array', async ({ re
     const actualPosts: unknown = await response.json();
 
     expect(actualPosts).toEqual([]);
+
+});
+
+test('API-013 - Verify that creating a new post returns status code 201', async ({ createPostResponse }) => {
+
+    expect(createPostResponse.status()).toBe(201);
+
+});
+
+test('API-014 - Verify that the created post contains the submitted data', async ({ createdPost }) => {
+
+    expect(createdPost).toMatchObject(newPost);
+
+});
+
+test('API-015 - Verify that the created post has a valid positive integer ID', async ({ createdPost }) => {
+
+    if (
+        !('id' in createdPost) ||
+        typeof createdPost.id !== 'number'
+    ) {
+        throw new Error('Expected the created post to contain a numeric ID');
+    }
+
+    expect(Number.isInteger(createdPost.id)).toBe(true);
+    expect(createdPost.id).toBeGreaterThan(0);
 
 });

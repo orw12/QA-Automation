@@ -5,6 +5,14 @@ export type Post = {
     readonly body: string;
 };
 
+export type CreatePostRequest = Omit<Post, 'id'>;
+
+export const newPost: CreatePostRequest = {
+    userId: 1,
+    title: 'My First Post',
+    body: 'Learning API Automation'
+};
+
 export const expectedPost: Post = {
     userId: 1,
     id: 1,
