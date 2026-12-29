@@ -1,4 +1,3 @@
-
 import type { Page, Locator } from '@playwright/test';
 
 export class DropdownPage {
@@ -6,7 +5,6 @@ export class DropdownPage {
   readonly dropdown: Locator;
   readonly selectedOption: Locator;
   readonly options: Locator;
-
 
   constructor(page: Page) {
     this.page = page;
@@ -24,7 +22,7 @@ export class DropdownPage {
   }
 
   async selectByLabel(label: string) {
-    await this.dropdown.selectOption({ label: label });
+    await this.dropdown.selectOption({ label });
   }
 
   getOptionByIndex(index: number): Locator {
@@ -36,5 +34,3 @@ export class DropdownPage {
   }
 
 }
-
-
