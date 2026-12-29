@@ -19,8 +19,8 @@ export class DropdownPage {
     await this.page.goto('/dropdown');
   }
 
-  async selectOption1() {
-    await this.dropdown.selectOption('1');
+  async selectByValue(value: string): Promise<void> {
+    await this.dropdown.selectOption({ value });
   }
 
   async selectByLabel(label: string) {
@@ -28,7 +28,7 @@ export class DropdownPage {
   }
 
   getOptionByIndex(index: number): Locator {
-    return this.dropdown.locator('option').nth(index);
+    return this.options.nth(index);
   }
 
   getOptionByValue(value: string): Locator {
