@@ -547,7 +547,7 @@ const options = [
 
 // 3. צור לולאה שעוברת על כל הפריטים במערך.
 // בכל סיבוב שמור גם את המיקום של הפריט.
-for (const [index, option] of options.entries()) {
+for (const [index] of options.entries()) {
 
 // 4. בכל סיבוב, שמור את הפריט הנוכחי.
 // תן למשתנה את השם:
@@ -647,7 +647,7 @@ const options = [
 
 // 3. צור לולאה שעוברת על כל הפריטים במערך.
 // בכל סיבוב שמור גם את המיקום של הפריט.
-for (const[index, option] of options.entries()) {
+for (const[index] of options.entries()) {
 
 // 4. בכל סיבוב, שמור את הפריט הנוכחי.
 // תן למשתנה את השם:

@@ -11,6 +11,7 @@
     "playwright.config.ts",
     "playwright.practice.config.ts",
     "pages/**/*.ts",
+    "fixtures/**/*.ts",
     "data/**/*.ts",
     "tests/**/*.ts",
     "practice/**/*.ts"
