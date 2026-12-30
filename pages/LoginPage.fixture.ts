@@ -2,21 +2,20 @@ import { test as base, expect } from '@playwright/test';
 import { LoginPage } from './LoginPage.pom';
 
 type LoginPageFixtures = {
-    loginPage: LoginPage;
+  loginPage: LoginPage;
 };
 
 export const test = base.extend<LoginPageFixtures>({
 
-    loginPage: async ({ page }, use) => {
+  loginPage: async ({ page }, use) => {
 
-        const loginPage = new LoginPage(page);
+    const loginPage = new LoginPage(page);
 
-        await loginPage.navigate();
+    await loginPage.navigate();
 
-        await use(loginPage);
+    await use(loginPage);
 
-    },
+  },
 });
 
 export { expect };
-

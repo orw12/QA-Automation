@@ -1,4 +1,3 @@
-
 import type { Page, Locator } from '@playwright/test';
 
 export class DropdownPage {
@@ -6,7 +5,6 @@ export class DropdownPage {
   readonly dropdown: Locator;
   readonly selectedOption: Locator;
   readonly options: Locator;
-
 
   constructor(page: Page) {
     this.page = page;
@@ -19,16 +17,16 @@ export class DropdownPage {
     await this.page.goto('/dropdown');
   }
 
-  async selectOption1() {
-    await this.dropdown.selectOption('1');
+  async selectByValue(value: string): Promise<void> {
+    await this.dropdown.selectOption({ value });
   }
 
   async selectByLabel(label: string) {
-    await this.dropdown.selectOption({ label: label });
+    await this.dropdown.selectOption({ label });
   }
 
   getOptionByIndex(index: number): Locator {
-    return this.dropdown.locator('option').nth(index);
+    return this.options.nth(index);
   }
 
   getOptionByValue(value: string): Locator {
@@ -36,5 +34,3 @@ export class DropdownPage {
   }
 
 }
-
-

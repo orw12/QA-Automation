@@ -1,14 +1,29 @@
 {
   "name": "qa-automation",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "AI-assisted QA automation framework built with Playwright and TypeScript, featuring UI and REST API testing, Page Object Model, custom fixtures, data-driven testing and GitHub Actions integration.",
   "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=chromium",
+    "test:api": "playwright test --project=api",
+    "test:headed": "playwright test --project=chromium --headed",
     "typecheck": "tsc --project tsconfig.json --noEmit",
-    "test:practice": "playwright test --config=playwright.practice.config.ts"
+    "test:practice": "playwright test --config=playwright.practice.config.ts",
+    "report": "playwright show-report"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "playwright",
+    "typescript",
+    "qa-automation",
+    "test-automation",
+    "api-testing",
+    "ui-testing",
+    "page-object-model",
+    "data-driven-testing",
+    "github-actions"
+  ],
+  "author": "Oren Wohl",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {

@@ -15,3 +15,12 @@ node_modules/
 
 # macOS
 .DS_Store
+
+# Logs
+*.log
+
+# TypeScript
+*.tsbuildinfo
+
+# Local IDE settings
+.vscode/

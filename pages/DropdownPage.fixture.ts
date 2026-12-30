@@ -1,4 +1,3 @@
-
 import { test as base, expect } from '@playwright/test';
 import { DropdownPage } from './DropdownPage.pom';
 
